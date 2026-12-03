@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DEV.BLOG — Bitácora de Desarrollo & Experiencias de Manuel Chacón: Android/Kotlin, Spring Boot, arquitectura web y lecciones de IT2iD.">
+  <meta name="theme-color" content="#090D16">
+  <title>DEV.BLOG · MANUEL CHACÓN</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="blog-style.css">
+</head>
+<body>
+
+  <!-- header con buscador -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+
+      <!-- volver + logo -->
+      <div class="header-left">
+        <a class="back-link" href="index.html" title="Volver al Portafolio">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span class="back-link__short">Volver</span>
+          <span class="back-link__full">Volver al Portafolio</span>
+        </a>
+
+        <a class="brand" href="index.html">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">MANUEL CHACÓN</span>
+        </a>
+      </div>
+
+      <!-- badge -->
+      <span class="pill pill--dev">DEV.BLOG</span>
+
+      <!-- botón del buscador y acceso CMS -->
+      <div class="header-right">
+        <a class="back-link" href="admin.html" title="Administrar CMS">CMS</a>
+        <button class="icon-btn" type="button" aria-label="Abrir buscador" aria-expanded="false" data-search-toggle>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- panel del buscador -->
+    <div class="search-panel" data-search-panel>
+      <div class="search-panel__inner">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input class="search-panel__input" type="search" placeholder="Buscar artículos, temas, tecnologías…"
+               autocomplete="off" aria-label="Buscar artículos" data-search-input>
+        <button class="search-panel__clear" type="button" aria-label="Cerrar buscador" data-search-close>✕</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- hero del blog -->
+    <section class="hero-blog" aria-labelledby="blog-title">
+      <span class="hero-blog__glow" aria-hidden="true"></span>
+
+      <p class="hero-blog__kicker mono">// bitácora_técnica.init()</p>
+      <h1 class="hero-blog__title" id="blog-title">Bitácora de Desarrollo <span class="amp">&amp;</span> Experiencias</h1>
+      <p class="hero-blog__sub">
+        Artículos sobre desarrollo de software, arquitectura web, apps móviles Android
+        y lecciones aprendidas en la carrera de IT2iD.
+      </p>
+
+      <nav class="filters" aria-label="Filtrar artículos por categoría">
+        <button class="filter is-active" type="button" data-filter="all">Todos</button>
+        <button class="filter" type="button" data-filter="android">Android / Kotlin</button>
+        <button class="filter" type="button" data-filter="spring">Web &amp; Spring Boot</button>
+        <button class="filter" type="button" data-filter="modasystem">Proyectos &amp; Caso ModaSystem</button>
+        <button class="filter" type="button" data-filter="cpp">Algoritmos / C++</button>
+      </nav>
+
+      <p class="results-count mono" data-results>4 artículos publicados</p>
+    </section>
+
+    <!-- lista de artículos -->
+    <section class="feed-section" aria-label="Lista de artículos">
+
+      <header class="section-head">
+        <span class="section-idx">01</span>
+        <h2 class="section-title">Entradas Recientes</h2>
+        <span class="section-line" aria-hidden="true"></span>
+      </header>
+
+      <div class="feed" data-feed>
+
+        <!-- post 1 -->
+        <article class="post post--featured reveal" data-category="modasystem">
+          <div class="post__top">
+            <span class="badge badge--neon">Proyectos &amp; Caso ModaSystem</span>
+            <span class="badge badge--muted">Destacado</span>
+          </div>
+          <p class="post__meta mono">
+            <time datetime="2024-10">Octubre 2024</time>
+            <span class="post__sep" aria-hidden="true">•</span>
+            <span class="post__read">5 min de lectura</span>
+          </p>
+          <h3 class="post__title">Cómo diseñé la arquitectura de ModaSystem: De hojas de Excel a Spring Boot y MySQL</h3>
+          <p class="post__excerpt">
+            Un análisis técnico sobre los retos de automatizar inventarios, ventas y el control
+            de apartados con abonos para boutiques locales.
+          </p>
+          <button class="post__link" type="button" data-post="modasystem">
+            Leer artículo completo <span class="post__arrow" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <!-- post 2 -->
+        <article class="post reveal" data-category="android">
+          <div class="post__top">
+            <span class="badge badge--neon">Android / Kotlin</span>
+          </div>
+          <p class="post__meta mono">
+            <time datetime="2024-09">Septiembre 2024</time>
+            <span class="post__sep" aria-hidden="true">•</span>
+            <span class="post__read">4 min de lectura</span>
+          </p>
+          <h3 class="post__title">Primeros pasos con Jetpack Compose: De XML a UI declarativa en Android</h3>
+          <p class="post__excerpt">
+            Lecciones clave y patrones de diseño aprendidos al construir interfaces nativas
+            modernas en Android.
+          </p>
+          <button class="post__link" type="button" data-post="compose">
+            Leer artículo completo <span class="post__arrow" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <!-- post 3 -->
+        <article class="post reveal" data-category="cpp">
+          <div class="post__top">
+            <span class="badge badge--neon">Algoritmos / C++</span>
+          </div>
+          <p class="post__meta mono">
+            <time datetime="2024-08">Agosto 2024</time>
+            <span class="post__sep" aria-hidden="true">•</span>
+            <span class="post__read">3 min de lectura</span>
+          </p>
+          <h3 class="post__title">Por qué entender gestión de memoria en C/C++ me hizo mejor desarrollador Java</h3>
+          <p class="post__excerpt">
+            Reflexión sobre las bases de programación de bajo nivel y cómo impactan en la
+            optimización de código de alto nivel.
+          </p>
+          <button class="post__link" type="button" data-post="memoria">
+            Leer artículo completo <span class="post__arrow" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+        <!-- post 4 -->
+        <article class="post reveal" data-category="spring">
+          <div class="post__top">
+            <span class="badge badge--neon">Web &amp; Spring Boot</span>
+          </div>
+          <p class="post__meta mono">
+            <time datetime="2024-07">Julio 2024</time>
+            <span class="post__sep" aria-hidden="true">•</span>
+            <span class="post__read">6 min de lectura</span>
+          </p>
+          <h3 class="post__title">APIs REST con Spring Boot: Capas, validación y errores que sí se entienden</h3>
+          <p class="post__excerpt">
+            Cómo organizo controladores, servicios y repositorios para que una API crezca sin
+            volverse un laberinto, con manejo de errores consistente.
+          </p>
+          <button class="post__link" type="button" data-post="spring">
+            Leer artículo completo <span class="post__arrow" aria-hidden="true">→</span>
+          </button>
+        </article>
+
+      </div>
+
+      <!-- cuando no hay resultados -->
+      <div class="empty" data-empty hidden>
+        <span class="empty__icon" aria-hidden="true">¯\_(ツ)_/¯</span>
+        <p class="empty__title">Sin resultados</p>
+        <p class="empty__text">Prueba con otra categoría o limpia el buscador.</p>
+        <button class="btn btn--ghost" type="button" data-reset>Ver todos los artículos</button>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- modal de lectura -->
+  <div class="modal" data-modal hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-label="Lectura de artículo">
+      <header class="modal__head">
+        <div class="modal__head-info">
+          <span class="badge badge--neon" data-modal-tag>—</span>
+          <p class="modal__meta mono" data-modal-meta>—</p>
+        </div>
+        <button class="modal__close" type="button" aria-label="Cerrar artículo" data-modal-close>✕</button>
+      </header>
+
+      <div class="modal__body" data-modal-body></div>
+
+      <footer class="modal__foot">
+        <button class="btn btn--ghost btn--full" type="button" data-modal-close>Cerrar lectura</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="site-footer">
+    <a class="footer-back" href="index.html">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Volver a la Landing
+    </a>
+
+    <div class="footer-socials">
+      <a class="social" href="#" rel="noopener">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+          <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/>
+        </svg>
+        LinkedIn
+      </a>
+      <a class="social" href="#" rel="noopener">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+          <path d="M12 .3a12 12 0 0 0-3.79 23.4c.6.1.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.4 1.24-3.24-.12-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.77.84 1.23 1.92 1.23 3.24 0 4.63-2.8 5.65-5.48 5.95.43.37.81 1.1.81 2.22v3.29c0 .32.21.69.83.57A12 12 0 0 0 12 .3z"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+
+    <p class="footer-copy mono">© 2026 Manuel Chacón · DEV.BLOG · HTML5 + CSS3 + Vanilla JS</p>
+  </footer>
+
+  <!-- textos de los posts -->
+  <template id="post-modasystem">
+    <article class="reader">
+      <h1 class="reader__title">Cómo diseñé la arquitectura de ModaSystem: De hojas de Excel a Spring Boot y MySQL</h1>
+      <p class="reader__lead">
+        Todo empezó con un cuaderno, tres hojas de cálculo y una dueña de boutique que perdía
+        el control de quién debía qué. Aquí está el recorrido técnico detrás de ModaSystem.
+      </p>
+
+      <h2>El problema real: Excel como sistema operativo</h2>
+      <p>
+        La boutique registraba ventas, inventario y apartados en archivos independientes. Cada
+        actualización manual abría la puerta a errores: inventario desactualizado, abonos que no
+        cuadraban y reportes que nadie confiaba. El objetivo no era "hacer una web", sino
+        <strong>erradicar la pérdida operativa de registros manuales</strong>.
+      </p>
+
+      <blockquote>
+        Si el proceso no está en el sistema, el proceso no existe: solo está en la memoria de alguien.
+      </blockquote>
+
+      <h2>Arquitectura cliente-servidor en 3 capas</h2>
+      <p>Separé responsabilidades desde el primer diagrama UML:</p>
+      <ul>
+        <li><strong>Presentación:</strong> vistas HTML5/CSS3 + JavaScript (ES6) consumiendo la API.</li>
+        <li><strong>Lógica de negocio:</strong> servicios Spring Boot (inventario, punto de venta, apartados).</li>
+        <li><strong>Persistencia:</strong> repositorios JPA sobre MySQL 8 con transacciones por operación.</li>
+      </ul>
+
+      <pre class="code"><code>@Service
+@Transactional
+public class ApartadoService {
+
+    public Abono registrarAbono(Long apartadoId, BigDecimal monto) {
+        Apartado a = repo.findById(apartadoId)
+                         .orElseThrow(() -&gt; new NotFound("apartado"));
+        a.aplicarAbono(monto);          // valida saldo restante
+        return abonoRepo.save(a.toAbono(monto));
+    }
+}</code></pre>
+
+      <h2>Retos que sí costaron</h2>
+      <p>
+        El más difícil fue el <strong>control de abonos</strong>: cada apartado tiene saldo,
+        fechas y historial. Diseñar el modelo para que un abono parcial nunca dejara el inventario
+        inconsistentes exigió pruebas de integración y transacciones ACID cuidadosas.
+      </p>
+
+      <h2>Resultados</h2>
+      <ul>
+        <li>0% de pérdida de stock por registros duplicados.</li>
+        <li>100% de abonos rastreables y al día.</li>
+        <li>5 módulos integrados: inventario, ventas, apartados, reportes y usuarios.</li>
+      </ul>
+
+      <p>
+        La lección más grande no fue de framework, fue de <strong>diseño</strong>: modelar bien
+        el dominio antes de escribir una sola línea de código.
+      </p>
+    </article>
+  </template>
+
+  <template id="post-compose">
+    <article class="reader">
+      <h1 class="reader__title">Primeros pasos con Jetpack Compose: De XML a UI declarativa en Android</h1>
+      <p class="reader__lead">
+        Después de años definiendo layouts en XML y enlazándolos con <code>findViewById</code>,
+        cambiar a Compose se sintió como pasar de recetario escrito a cocina reactiva.
+      </p>
+
+      <h2>De imperativo a declarativo</h2>
+      <p>
+        Con XML describías <em>cómo</em> construir la pantalla paso a paso. Con Compose describes
+        <strong>qué debe haber</strong> en pantalla dado un estado, y el framework se encarga del resto.
+      </p>
+
+      <pre class="code"><code>@Composable
+fun StatusChip(estado: String, disponible: Boolean) {
+    val color = if (disponible) NeonGreen else SlateGrey
+    Text(
+        text = estado,
+        color = color,
+        modifier = Modifier
+            .clip(RoundedCornerShape(50))
+            .background(color.copy(alpha = 0.1f))
+            .padding(horizontal = 12.dp, vertical = 6.dp)
+    )
+}</code></pre>
+
+      <h2>State hoisting: la regla de oro</h2>
+      <p>
+        El estado vive lo más alto posible y baja como parámetro. Componentes sin estado se vuelven
+        reutilizables y predecibles, y las pruebas dejan de ser un dolor.
+      </p>
+
+      <h2>Patrones que adopté</h2>
+      <ul>
+        <li><strong>UI inmutable:</strong> cada emisión genera una nueva copia de la interfaz.</li>
+        <li><strong>Efectos con lifecycle:</strong> <code>LaunchedEffect</code> en lugar de callbacks frágiles.</li>
+        <li><strong>Design tokens:</strong> colores y tipografía centralizados, igual que en mi CSS.</li>
+      </ul>
+
+      <blockquote>
+        Compose no solo elimina XML: elimina la clase intermedia donde casi siempre vive el bug.
+      </blockquote>
+
+      <p>
+        Mi consejo: empieza por reconstruir una pantalla que ya conoces. Compararás lo que tardabas
+        antes con lo que tardas ahora, y esa métrica no miente.
+      </p>
+    </article>
+  </template>
+
+  <template id="post-memoria">
+    <article class="reader">
+      <h1 class="reader__title">Por qué entender gestión de memoria en C/C++ me hizo mejor desarrollador Java</h1>
+      <p class="reader__lead">
+        Java y Kotlin te esconden el allocator por comodidad. Entender lo que ocurre debajo
+        cambia por completo la forma en que escribes código "de arriba".
+      </p>
+
+      <h2>Lo que el bajo nivel te enseña</h2>
+      <p>
+        En C no hay red de seguridad: si pierdes un puntero o escribes fuera del límite, el
+        programa muere de formas que ningún stack trace te explica. Esa exigencia te obliga a
+        pensar en <strong>ciclo de vida, alcance y coste</strong> de cada estructura.
+      </p>
+
+      <pre class="code"><code>int *datos = (int *) malloc(N * sizeof(int));
+if (datos == NULL) {          /* siempre verifica */
+    return ERROR;
+}
+/* ... uso ... */
+free(datos);
+datos = NULL;                 /* evita el uso tras liberar */</code></pre>
+
+      <h2>Cómo se traslada a Java / Spring</h2>
+      <ul>
+        <li><strong>Referencias que no se limpian</strong> = listas que crecen y nunca se liberan (memory leak sutil).</li>
+        <li><strong>Copiar vs. referenciar</strong>: entender cuándo mutas un objeto compartido te salva de bugs en servicios.</li>
+        <li><strong>Complejidad de algoritmos</strong>: saber que <code>list.get(i)</code> en un <code>ArrayList</code> es O(1) y en un <code>LinkedList</code> no.</li>
+      </ul>
+
+      <blockquote>
+        No necesitas malloc todos los días, pero sí necesitar la mentalidad de quien sabe qué cuesta cada operación.
+      </blockquote>
+
+      <h2>Conclusión</h2>
+      <p>
+        Las bases de bajo nivel no te hacen escribir código viejo: te hacen escribir código
+        <strong>consciente</strong>. El rendimiento en Java rara vez es magia; casi siempre es
+        una consecuencia de decisiones de datos estructuradas bien tomadas.
+      </p>
+    </article>
+  </template>
+
+  <template id="post-spring">
+    <article class="reader">
+      <h1 class="reader__title">APIs REST con Spring Boot: Capas, validación y errores que sí se entienden</h1>
+      <p class="reader__lead">
+        Una API no se juzga por cuántos endpoints tiene, sino por lo predecible que es para
+        quien la consume.
+      </p>
+
+      <h2>La estructura que uso siempre</h2>
+      <ul>
+        <li><strong>Controller:</strong> solo traduce HTTP ↔ objetos de dominio. Nada de lógica.</li>
+        <li><strong>Service:</strong> reglas de negocio y transacciones.</li>
+        <li><strong>Repository:</strong> acceso a datos con JPA.</li>
+      </ul>
+
+      <pre class="code"><code>@RestController
+@RequestMapping("/api/productos")
+@Validated
+class ProductoController {
+
+    @PostMapping
+    ResponseEntity&lt;ProductoDTO&gt; crear(@Valid @RequestBody ProductoDTO dto) {
+        Producto p = service.crear(dto);
+        return ResponseEntity.created(URI.create("/api/productos/" + p.getId()))
+                              .body(ProductoDTO.de(p));
+    }
+}</code></pre>
+
+      <h2>Errores humanos, no stack traces</h2>
+      <p>
+        Un <code>@ControllerAdvice</code> centralizado convierte excepciones en respuestas con
+        código, mensaje y timestamp. El cliente nunca debe adivinar qué salió mal.
+      </p>
+
+      <pre class="code"><code>{
+  "timestamp": "2024-07-18T14:03:22",
+  "status": 404,
+  "error": "Not Found",
+  "message": "Producto 42 no existe"
+}</code></pre>
+
+      <h2>Validación temprana</h2>
+      <p>
+        Con <code>@Valid</code> y anotaciones de Bean Validation, los datos inválidos ni llegan
+        al servicio. Reglas de negocio = servicio; formato = validación de entrada. Mantener esa
+        frontera clara es lo que evita el "servicio de 800 líneas".
+      </p>
+    </article>
+  </template>
+
+  <script src="blog-script.js" defer></script>
+</body>
+</html>

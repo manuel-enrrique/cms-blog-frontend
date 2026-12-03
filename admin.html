@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CMS ADMIN · MANUEL CHACÓN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="blog-style.css">
+  <style>
+    .cms-grid { display: grid; gap: 1.5rem; }
+    @media (min-width: 900px) { .cms-grid { grid-template-columns: 1fr 1.15fr; align-items: start; } }
+    .cms-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.35rem; }
+    .field { display: flex; flex-direction: column; gap: .4rem; margin-bottom: .95rem; }
+    .field label { font-family: var(--mono); font-size: .72rem; color: var(--cyan); letter-spacing: .06em; }
+    .field input, .field select, .field textarea {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: .7rem;
+      padding: .68rem .85rem; color: var(--text); font-family: var(--font); font-size: .88rem;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--cyan); }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .btn-neon { background: var(--neon); color: #043024; border: none; font-weight: 800; }
+    .btn-neon:hover { opacity: .92; transform: translateY(-1px); }
+    .btn-danger { background: rgba(239, 68, 68, .12); border-color: rgba(239, 68, 68, .5); color: #FCA5A5; padding: .42rem .75rem; font-size: .76rem; }
+    .btn-edit { padding: .42rem .75rem; font-size: .76rem; }
+    .cms-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: .9rem; padding: .95rem; margin-bottom: .75rem; }
+    .cms-item__actions { display: flex; gap: .5rem; margin-top: .75rem; }
+    .status-bar { font-family: var(--mono); font-size: .74rem; padding: .65rem .9rem; border-radius: .7rem; margin-bottom: 1rem; border: 1px solid var(--border); background: var(--surface-2); }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a class="back-link" href="blog.html">
+          <span>← Volver al Blog</span>
+        </a>
+        <a class="brand" href="index.html">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">MANUEL CHACÓN</span>
+        </a>
+      </div>
+      <span class="pill pill--dev">CMS.ADMIN</span>
+      <div class="header-right"></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="hero-blog">
+      <p class="hero-blog__kicker mono">// cms_headless_client.v1</p>
+      <h1 class="hero-blog__title">Panel de Administración <span class="amp">&amp;</span> Contenido</h1>
+      <p class="hero-blog__sub">Gestión de publicaciones conectada a la API REST en FastAPI (<code>/api/v1/cms/posts</code>).</p>
+    </section>
+
+    <div class="status-bar" id="status-msg">Conectando con http://127.0.0.1:8000/api/v1/cms/posts ...</div>
+
+    <div class="cms-grid">
+      <!-- Formulario Crear / Editar -->
+      <section class="cms-card">
+        <h2 class="section-title" style="margin-bottom: 1rem;" id="form-title">Nuevo Artículo</h2>
+        <form id="post-form">
+          <input type="hidden" id="post-id">
+
+          <div class="field">
+            <label for="token">TOKEN DE ADMINISTRADOR (X-Admin-Token)</label>
+            <input type="password" id="token" value="admin-253709" required>
+          </div>
+
+          <div class="field">
+            <label for="titulo">TÍTULO DEL ARTÍCULO</label>
+            <input type="text" id="titulo" placeholder="Ej. Arquitectura REST con FastAPI" required>
+          </div>
+
+          <div class="field">
+            <label for="slug">SLUG (URL AMIGABLE)</label>
+            <input type="text" id="slug" placeholder="arquitectura-rest-fastapi" required>
+          </div>
+
+          <div class="field">
+            <label for="categoria">CATEGORÍA</label>
+            <select id="categoria">
+              <option value="Web & Spring Boot">Web &amp; Spring Boot</option>
+              <option value="Android / Kotlin">Android / Kotlin</option>
+              <option value="Proyectos & Caso ModaSystem">Proyectos &amp; Caso ModaSystem</option>
+              <option value="Algoritmos / C++">Algoritmos / C++</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="estado">ESTADO</label>
+            <select id="estado">
+              <option value="PUBLICADO">PUBLICADO</option>
+              <option value="BORRADOR">BORRADOR</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="contenido">CONTENIDO</label>
+            <textarea id="contenido" placeholder="Escribe el cuerpo del artículo..." required></textarea>
+          </div>
+
+          <div style="display: flex; gap: .6rem;">
+            <button type="submit" class="btn btn-neon" style="flex: 1;" id="submit-btn">Publicar Artículo</button>
+            <button type="button" class="btn btn--ghost" id="cancel-btn" hidden>Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Lista de Posts desde la API -->
+      <section class="cms-card">
+        <h2 class="section-title" style="margin-bottom: 1rem;">Artículos en Base de Datos (API)</h2>
+        <div id="api-posts-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const API_URL = 'http://127.0.0.1:8000/api/v1/cms/posts';
+    const form = document.getElementById('post-form');
+    const listEl = document.getElementById('api-posts-list');
+    const statusEl = document.getElementById('status-msg');
+    const tituloInput = document.getElementById('titulo');
+    const slugInput = document.getElementById('slug');
+    const cancelBtn = document.getElementById('cancel-btn');
+
+    // Genera slug automático al escribir título si se está creando
+    tituloInput.addEventListener('input', () => {
+      if (!document.getElementById('post-id').value) {
+        slugInput.value = tituloInput.value
+          .toLowerCase()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '');
+      }
+    });
+
+    function setStatus(msg, ok = true) {
+      statusEl.textContent = msg;
+      statusEl.style.borderColor = ok ? 'rgba(0, 230, 153, .5)' : 'rgba(239, 68, 68, .6)';
+      statusEl.style.color = ok ? 'var(--neon)' : '#FCA5A5';
+    }
+
+    async function cargarPosts() {
+      try {
+        const res = await fetch(API_URL);
+        if (!res.ok) throw new Error('Error al consultar la API');
+        const posts = await res.json();
+        setStatus(`Conectado a la API · ${posts.length} artículo(s) registrados en posts.json`, true);
+
+        if (posts.length === 0) {
+          listEl.innerHTML = '<p style="color: var(--muted); font-size: .88rem;">Aún no hay artículos en la API. Crea el primero desde el formulario.</p>';
+          return;
+        }
+
+        listEl.innerHTML = posts.map(p => `
+          <article class="cms-item">
+            <div style="display:flex; justify-content:space-between; gap:.5rem; flex-wrap:wrap;">
+              <span class="badge badge--neon">${p.categoria}</span>
+              <span class="badge badge--muted">${p.estado} · ID #${p.id}</span>
+            </div>
+            <h3 style="margin-top:.55rem; font-size:1rem;">${p.titulo}</h3>
+            <p class="mono" style="font-size:.72rem; color:var(--cyan); margin-top:.2rem;">/${p.slug}</p>
+            <p style="font-size:.84rem; color:var(--muted); margin-top:.45rem;">${p.contenido.slice(0, 120)}${p.contenido.length > 120 ? '...' : ''}</p>
+            <div class="cms-item__actions">
+              <button type="button" class="btn btn--ghost btn-edit" onclick='editarPost(${JSON.stringify(p)})'>Editar</button>
+              <button type="button" class="btn btn-danger" onclick="eliminarPost(${p.id})">Eliminar</button>
+            </div>
+          </article>
+        `).join('');
+      } catch (err) {
+        setStatus('Sin conexión con http://127.0.0.1:8000. Inicia el servidor FastAPI con uvicorn.', false);
+        listEl.innerHTML = '<p style="color: var(--muted); font-size: .86rem;">No se pudo conectar con el servidor backend local.</p>';
+      }
+    }
+
+    window.editarPost = function(post) {
+      document.getElementById('post-id').value = post.id;
+      document.getElementById('titulo').value = post.titulo;
+      document.getElementById('slug').value = post.slug;
+      document.getElementById('categoria').value = post.categoria;
+      document.getElementById('estado').value = post.estado;
+      document.getElementById('contenido').value = post.contenido;
+      document.getElementById('form-title').textContent = `Editando Artículo #${post.id}`;
+      document.getElementById('submit-btn').textContent = 'Guardar Cambios';
+      cancelBtn.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    function resetForm() {
+      form.reset();
+      document.getElementById('post-id').value = '';
+      document.getElementById('token').value = 'admin-253709';
+      document.getElementById('form-title').textContent = 'Nuevo Artículo';
+      document.getElementById('submit-btn').textContent = 'Publicar Artículo';
+      cancelBtn.hidden = true;
+    }
+
+    cancelBtn.addEventListener('click', resetForm);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('post-id').value;
+      const token = document.getElementById('token').value.trim();
+      const payload = {
+        titulo: document.getElementById('titulo').value.trim(),
+        slug: document.getElementById('slug').value.trim(),
+        categoria: document.getElementById('categoria').value,
+        estado: document.getElementById('estado').value,
+        contenido: document.getElementById('contenido').value.trim()
+      };
+
+      const url = id ? `${API_URL}/${id}` : API_URL;
+      const method = id ? 'PUT' : 'POST';
+
+      try {
+        const res = await fetch(url, {
+          method,
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Token': token
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Error al guardar');
+
+        setStatus(id ? `Artículo #${id} actualizado correctamente.` : 'Artículo publicado en la API.', true);
+        resetForm();
+        cargarPosts();
+      } catch (err) {
+        setStatus(`Error: ${err.message}`, false);
+      }
+    });
+
+    window.eliminarPost = async function(id) {
+      if (!confirm(`¿Eliminar el artículo #${id}?`)) return;
+      const token = document.getElementById('token').value.trim();
+      try {
+        const res = await fetch(`${API_URL}/${id}`, {
+          method: 'DELETE',
+          headers: { 'X-Admin-Token': token }
+        });
+        if (!res.ok) {
+          const data = await res.json();
+          throw new Error(data.detail || 'No se pudo eliminar');
+        }
+        setStatus(`Artículo #${id} eliminado.`, true);
+        cargarPosts();
+      } catch (err) {
+        setStatus(`Error: ${err.message}`, false);
+      }
+    };
+
+    cargarPosts();
+  </script>
+</body>
+</html>
