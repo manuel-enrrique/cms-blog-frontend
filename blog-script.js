@@ -199,45 +199,75 @@
   /* primera pasada al cargar */
   applyFilters();
 
-  /* cargar posts dinámicos desde la API del CMS si está activa */
-  var feedEl = document.querySelector('[data-feed]');
+  /* integración con Builder API, CMS API y Metrics API */
+  var API_BASE = window.location.origin + "/api/v1";
+  var feedEl = document.querySelector("[data-feed]");
   var catMap = {
-    'Web & Spring Boot': 'spring',
-    'Android / Kotlin': 'android',
-    'Proyectos & Caso ModaSystem': 'modasystem',
-    'Algoritmos / C++': 'cpp'
+    "Web & Spring Boot": "spring",
+    "Android / Kotlin": "android",
+    "Proyectos & Caso ModaSystem": "modasystem",
+    "Algoritmos / C++": "cpp"
   };
 
+  // 1. Registrar visita en Metrics API
+  fetch(API_BASE + "/metrics/hit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ruta: "/blog.html" })
+  }).catch(function () {});
+
+  // 2. Renderizar estructura + posts publicados desde Builder API (comunicada con CMS y Metrics)
   if (feedEl) {
-    fetch('http://127.0.0.1:8000/api/v1/cms/posts?estado=PUBLICADO')
-      .then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (apiPosts) {
-        if (!Array.isArray(apiPosts) || apiPosts.length === 0) return;
+    fetch(API_BASE + "/builder/render")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (payload) {
+        if (!payload) return;
+
+        // Aplicar configuración del Builder al encabezado del blog
+        if (payload.estructura) {
+          var titleEl = document.getElementById("blog-title");
+          var subEl = document.querySelector(".hero-blog__sub");
+          if (titleEl && payload.estructura.titulo_sitio) {
+            titleEl.textContent = payload.estructura.titulo_sitio;
+          }
+          if (subEl && payload.estructura.subtitulo_sitio) {
+            subEl.textContent = payload.estructura.subtitulo_sitio;
+          }
+        }
+
+        var apiPosts = payload.feed || [];
+        var vistasMap = (payload.metricas_en_vivo && payload.metricas_en_vivo.vistas_por_post) || {};
 
         apiPosts.slice().reverse().forEach(function (p) {
-          var slugKey = 'api-' + p.id;
-          var catSlug = catMap[p.categoria] || 'spring';
-          var fecha = new Date(p.fecha_creacion).toLocaleDateString('es-MX', { month: 'long', year: 'numeric' });
+          var slugKey = "api-" + p.id;
+          var catSlug = catMap[p.categoria] || "spring";
+          var fecha = new Date(p.fecha_creacion).toLocaleDateString("es-MX", { month: "long", year: "numeric" });
+          var lecturas = vistasMap[String(p.id)] || 0;
 
-          var article = document.createElement('article');
-          article.className = 'post reveal is-visible';
-          article.setAttribute('data-category', catSlug);
+          var article = document.createElement("article");
+          article.className = "post reveal is-visible";
+          article.setAttribute("data-category", catSlug);
           article.innerHTML =
-            '<div class="post__top">' +
-              '<span class="badge badge--neon">' + p.categoria + '</span>' +
-              '<span class="badge badge--muted">CMS API</span>' +
-            '</div>' +
-            '<p class="post__meta mono"><time>' + fecha + '</time><span class="post__sep">•</span><span class="post__read">3 min de lectura</span></p>' +
-            '<h3 class="post__title">' + p.titulo + '</h3>' +
-            '<p class="post__excerpt">' + p.contenido.slice(0, 150) + (p.contenido.length > 150 ? '…' : '') + '</p>' +
-            '<button class="post__link" type="button" data-post="' + slugKey + '">Leer artículo completo <span class="post__arrow">→</span></button>';
+            "<div class=\"post__top\">" +
+              "<span class=\"badge badge--neon\">" + p.categoria + "</span>" +
+              "<span class=\"badge badge--muted\">CMS · " + lecturas + " vistas</span>" +
+            "</div>" +
+            "<p class=\"post__meta mono\"><time>" + fecha + "</time><span class=\"post__sep\">•</span><span class=\"post__read\">3 min de lectura</span></p>" +
+            "<h3 class=\"post__title\">" + p.titulo + "</h3>" +
+            "<p class=\"post__excerpt\">" + p.contenido.slice(0, 150) + (p.contenido.length > 150 ? "…" : "") + "</p>" +
+            "<button class=\"post__link\" type=\"button\" data-post=\"" + slugKey + "\">Leer artículo completo <span class=\"post__arrow\">→</span></button>";
 
-          var tpl = document.createElement('template');
-          tpl.id = 'post-' + slugKey;
-          tpl.innerHTML = '<article class="reader"><h1 class="reader__title">' + p.titulo + '</h1><p>' + p.contenido.replace(/\n/g, '</p><p>') + '</p></article>';
+          var tpl = document.createElement("template");
+          tpl.id = "post-" + slugKey;
+          tpl.innerHTML = "<article class=\"reader\"><h1 class=\"reader__title\">" + p.titulo + "</h1><p>" + p.contenido.replace(/\n/g, "</p><p>") + "</p></article>";
           document.body.appendChild(tpl);
 
-          article.querySelector('[data-post]').addEventListener('click', function () {
+          article.querySelector("[data-post]").addEventListener("click", function () {
+            fetch(API_BASE + "/metrics/hit", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ ruta: "/blog.html", post_id: p.id })
+            }).catch(function () {});
             openModal(slugKey, this);
           });
 
@@ -247,6 +277,6 @@
 
         applyFilters();
       })
-      .catch(function () { /* si la API local no está corriendo, conserva los posts estáticos */ });
+      .catch(function () {});
   }
 })();
